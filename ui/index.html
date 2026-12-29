@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BinPacking — Tối ưu lợi nhuận xếp hàng đa xe [LQ, UQ]</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER TỐI GIẢN (Phong cách FireStar) -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🚚</div>
+        <div>
+          <h1 class="brand-title">BinPacking</h1>
+          <p class="brand-sub">Tối ưu lợi nhuận xếp hàng đa xe · Ràng buộc tải trọng [LQ, UQ] &amp; chi phí vận hành</p>
+        </div>
+      </div>
+
+      <div class="mode-switcher" role="tablist">
+        <button id="btnModeDesign" class="mode-btn active" type="button">✏️ Thiết kế</button>
+        <button id="btnModeSim" class="mode-btn" type="button">🚀 Mô phỏng</button>
+      </div>
+    </header>
+
+    <!-- TOOLBAR 1 HÀNG DUY NHẤT -->
+    <section class="toolbar">
+      <!-- Thanh công cụ THIẾT KẾ -->
+      <div id="designTools" class="tool-row">
+        <div class="tool-group">
+          <label class="btn btn-primary">
+            📂 Tải file
+            <input type="file" id="fileUpload" accept=".inp,.txt" hidden />
+          </label>
+          <button id="btnOpenRawInp" class="btn btn-secondary" type="button">📋 Xem / Dán dữ liệu</button>
+          <button id="btnOpenRandom" class="btn btn-secondary" type="button">🎲 Ngẫu nhiên</button>
+        </div>
+
+        <div class="tool-group">
+          <select id="selScale" class="select-input select-scale" aria-label="Chọn nhóm quy mô N, K">
+            <option value="demo">🎯 Demo</option>
+            <option value="small">Cỡ nhỏ (N ≤ 15, K ≤ 4)</option>
+            <option value="medium">Cỡ vừa (16 ≤ N ≤ 100)</option>
+            <option value="large">Cỡ lớn (N &gt; 100)</option>
+          </select>
+          <select id="selTest" class="select-input select-test" aria-label="Chọn bài toán"></select>
+        </div>
+
+        <div class="tool-group ml-auto">
+          <button id="btnAddOrder" class="btn btn-outline-green" type="button">+ Đơn</button>
+          <button id="btnAddTruck" class="btn btn-outline-sky" type="button">+ Xe</button>
+        </div>
+      </div>
+
+      <!-- Thanh công cụ MÔ PHỎNG -->
+      <div id="simTools" class="tool-row hidden">
+        <div class="tool-group">
+          <select id="selAlgo" class="select-input select-algo" aria-label="Chọn thuật toán">
+            <option value="sub1">Quay lui cơ bản (Backtracking)</option>
+            <option value="sub2">Nhánh cận (Branch &amp; Bound)</option>
+            <option value="sub3">Quy hoạch động trạng thái (DP Bitmask)</option>
+            <option value="sub4">Tham lam đa chiến lược (Greedy)</option>
+            <option value="sub5">Balo 0/1 tuần tự (Sequential Knapsack)</option>
+            <option value="sub6" selected>Tìm kiếm cục bộ (Local Search)</option>
+          </select>
+          <button id="btnRunSim" class="btn btn-success" type="button">▶ Chạy</button>
+        </div>
+
+        <div class="tool-group">
+          <select id="selSpeed" class="select-input select-sm" aria-label="Tốc độ mô phỏng">
+            <option value="600">Chậm</option>
+            <option value="280" selected>Vừa</option>
+            <option value="90">Nhanh</option>
+            <option value="0">Tức thì</option>
+          </select>
+          <button id="btnPause" class="btn btn-icon" title="Tạm dừng / Tiếp tục" type="button" disabled>⏸</button>
+          <button id="btnStep" class="btn btn-icon" title="Chạy từng bước" type="button" disabled>⏭</button>
+          <button id="btnResetSim" class="btn btn-icon" title="Đặt lại" type="button" disabled>↺</button>
+        </div>
+
+        <div class="tool-group ml-auto">
+          <button id="btnCompareAll" class="btn btn-primary" type="button">⚔️ So sánh thuật toán</button>
+          <button id="btnShowSummary" class="btn btn-secondary" type="button" disabled>📊 Kết quả</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SÂN KHẤU CHÍNH: KHO ĐƠN HÀNG (TRÁI) & ĐỘI XE TẢI (PHẢI) -->
+    <main class="workspace-grid">
+      <!-- CỘT TRÁI: KHO ĐƠN HÀNG -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title-row">
+            <h2>📦 Đơn hàng</h2>
+            <span class="count-pill" id="orderCountBadge">0</span>
+          </div>
+          <div class="header-right">
+            <button id="btnSortOrders" class="btn-sort-xs" type="button" title="Sắp xếp đơn hàng giảm dần theo khối lượng W (ưu tiên P lớn hơn nếu cùng W)">⇅ Sort (giảm theo W)</button>
+            <select id="selOrderFilter" class="select-input select-xs hidden">
+              <option value="all">Tất cả</option>
+              <option value="served">Đã lên xe</option>
+              <option value="unserved">Còn ở kho</option>
+            </select>
+          </div>
+        </div>
+        <div id="orderList" class="order-grid"></div>
+        <div id="orderPager" class="pager hidden"></div>
+      </section>
+
+      <!-- CỘT PHẢI: ĐỘI XE TẢI -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title-row">
+            <h2>🚚 Đội xe tải</h2>
+            <span class="count-pill" id="truckCountBadge">0</span>
+            <span class="mini-legend">
+              <i class="dot-lq"></i>Ngưỡng tối thiểu LQ
+              <i class="dot-zone"></i>Vùng hợp lệ [LQ, UQ]
+            </span>
+          </div>
+          <div class="header-right">
+            <span id="liveSummaryInline" class="live-inline hidden"></span>
+            <select id="selTruckFilter" class="select-input select-xs hidden">
+              <option value="all">Tất cả xe</option>
+              <option value="active">Đang chạy</option>
+              <option value="idle">Nghỉ</option>
+            </select>
+          </div>
+        </div>
+        <div id="truckList" class="truck-list"></div>
+        <div id="truckPager" class="pager hidden"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: TỔNG KẾT KẾT QUẢ (Phong cách FireStar RingProgress) -->
+  <div id="resultModal" class="modal-overlay hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-header-center">
+        <h2 id="resModalTitle" class="modal-title-success">🎉 Xếp xe hoàn tất!</h2>
+        <p id="resModalSubtitle" class="modal-subtitle"></p>
+      </div>
+      <div id="resMetricsGrid" class="metrics-grid"></div>
+      <div class="modal-actions">
+        <button id="btnDownloadOut" class="btn btn-secondary" type="button">⬇️ Xuất kết quả (.txt)</button>
+        <button id="btnCloseResult" class="btn btn-success" type="button">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: XEM / DÁN DỮ LIỆU ĐẦU VÀO -->
+  <div id="rawModal" class="modal-overlay hidden">
+    <div class="modal-card modal-md">
+      <div class="modal-header-row">
+        <h3>📋 Dữ liệu bài toán</h3>
+        <button class="icon-close" data-close="rawModal" type="button">✕</button>
+      </div>
+      <p class="modal-desc">
+        Dòng 1: <code>N K</code> &middot; <code>N</code> dòng tiếp: <code>w p</code> &middot; <code>K</code> dòng cuối: <code>LQ UQ c</code>
+      </p>
+      <textarea id="rawInpTextarea" class="code-textarea" rows="13" spellcheck="false"></textarea>
+      <div id="rawErrorMsg" class="error-banner hidden"></div>
+      <div class="modal-actions">
+        <button id="btnDownloadInp" class="btn btn-secondary" type="button">⬇️ Lưu file (.inp)</button>
+        <button id="btnApplyRaw" class="btn btn-primary" type="button">Áp dụng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: SINH NGẪU NHIÊN -->
+  <div id="randomModal" class="modal-overlay hidden">
+    <div class="modal-card modal-sm">
+      <div class="modal-header-row">
+        <h3>🎲 Sinh dữ liệu ngẫu nhiên</h3>
+        <button class="icon-close" data-close="randomModal" type="button">✕</button>
+      </div>
+      <div class="form-grid">
+        <label>Số đơn hàng (N): <b id="lblGenN">10</b>
+          <input type="range" id="genN" min="4" max="100" value="10" />
+        </label>
+        <label>Số xe tải (K): <b id="lblGenK">3</b>
+          <input type="range" id="genK" min="2" max="20" value="3" />
+        </label>
+        <label>Độ chặt chặn dưới (LQ / UQ): <b id="lblGenLQ">80%</b>
+          <input type="range" id="genLQ" min="20" max="99" value="80" />
+        </label>
+        <label>Chi phí mở xe tối đa (c): <b id="lblGenC">30</b>
+          <input type="range" id="genC" min="5" max="80" step="5" value="30" />
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" data-close="randomModal" type="button">Hủy</button>
+        <button id="btnDoGenerate" class="btn btn-primary" type="button">Sinh ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: SO SÁNH THUẬT TOÁN -->
+  <div id="compareModal" class="modal-overlay hidden">
+    <div class="modal-card modal-xl">
+      <div class="modal-header-row">
+        <h3>⚔️ So sánh các thuật toán</h3>
+        <button class="icon-close" data-close="compareModal" type="button">✕</button>
+      </div>
+      <p id="compareSubtitle" class="modal-desc"></p>
+      <div class="table-wrap">
+        <table class="compare-table" id="compareTable">
+          <thead>
+            <tr>
+              <th>Thuật toán</th>
+              <th>Nhóm</th>
+              <th>Lợi nhuận</th>
+              <th>Thời gian (ms)</th>
+              <th>Đơn phục vụ</th>
+              <th>Xe chạy</th>
+              <th>Số nút duyệt</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" data-close="compareModal" type="button">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

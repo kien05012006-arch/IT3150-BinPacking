@@ -1,0 +1,17 @@
+# Build artifacts
+build/
+*.o
+*.out
+
+# Report & Slides (kept locally only)
+report/
+slides/
+
+# Packaged archives
+*.zip
+
+# Python & OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+~$*.pptx

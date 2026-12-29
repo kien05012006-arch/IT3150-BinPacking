@@ -1,0 +1,881 @@
+:root {
+  --bg: #0b1120;
+  --surface: #151f32;
+  --surface-2: #1e293b;
+  --surface-hover: #293548;
+  --border: #334155;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+
+  --primary: #4f46e5;
+  --primary-hover: #6366f1;
+  --success: #34d399;
+  --success-bg: #059669;
+  --danger: #fb7185;
+  --warning: #fbbf24;
+  --sky: #38bdf8;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: radial-gradient(circle at top left, #162038 0%, var(--bg) 52%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ==================== TOPBAR ==================== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+}
+
+.brand-title { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.2px; }
+.brand-sub { margin: 2px 0 0; font-size: 0.84rem; color: var(--text-muted); }
+
+.mode-switcher {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 8px 18px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-btn:hover { color: var(--text); }
+.mode-btn.active {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.45);
+}
+
+/* ==================== TOOLBAR ==================== */
+.toolbar {
+  background: rgba(21, 31, 50, 0.92);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 11px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.tool-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ml-auto { margin-left: auto; }
+
+/* ==================== BUTTONS & SELECTS ==================== */
+.btn {
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 8px 13px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:disabled { opacity: 0.36; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-success { background: var(--success-bg); color: #fff; }
+.btn-success:hover:not(:disabled) { background: #10b981; }
+.btn-secondary { background: var(--surface-2); border-color: var(--border); }
+.btn-secondary:hover:not(:disabled) { background: var(--surface-hover); }
+.btn-icon { background: var(--surface-2); border-color: var(--border); padding: 8px 11px; }
+.btn-icon:hover:not(:disabled) { background: var(--surface-hover); }
+
+.btn-outline-green { background: rgba(16, 185, 129, 0.14); border-color: rgba(52, 211, 153, 0.4); color: var(--success); }
+.btn-outline-green:hover { background: rgba(16, 185, 129, 0.24); }
+.btn-outline-sky { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.4); color: var(--sky); }
+.btn-outline-sky:hover { background: rgba(56, 189, 248, 0.24); }
+
+.select-input {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  outline: none;
+}
+.select-scale  { min-width: 195px; }
+.select-test   { min-width: 240px; max-width: 290px; }
+.select-algo   { min-width: 270px; }
+.select-sm     { min-width: 96px; }
+.select-xs     { padding: 5px 8px; font-size: 0.8rem; }
+
+/* ==================== WORKSPACE ==================== */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 35%) 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 1020px) {
+  .workspace-grid { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: rgba(21, 31, 50, 0.9);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 550px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+
+.panel-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.panel-header h2 { margin: 0; font-size: 1.04rem; font-weight: 800; }
+
+.count-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--sky);
+  border: 1px solid var(--border);
+}
+
+.mini-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+
+.dot-lq, .dot-zone {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+.dot-lq   { background: #f43f5e; }
+.dot-zone { background: rgba(52, 211, 153, 0.35); border: 1px solid var(--success); margin-left: 8px; }
+
+.header-right { display: flex; align-items: center; gap: 8px; }
+
+.btn-sort-xs {
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+.btn-sort-xs:hover {
+  border-color: var(--sky);
+  color: #f8fafc;
+}
+.btn-sort-xs.active {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #38bdf8;
+}
+
+.live-inline {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--success);
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+/* ==================== HỘP HÀNG 3D (SHIPPING CRATES) ==================== */
+.order-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 12px;
+}
+
+.crate-card {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #253349 0%, #1a2538 100%);
+  border: 1.5px solid rgba(148, 163, 184, 0.28);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.crate-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--crate-color);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.crate-card.served {
+  opacity: 0.42;
+  filter: saturate(0.55);
+  transform: none;
+}
+
+.crate-card.active-anim {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: translateY(-4px) scale(1.04);
+  border-color: var(--warning);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.35), 0 12px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Nắp hộp hàng có dải băng keo đóng gói ở giữa */
+.crate-lid {
+  position: relative;
+  height: 26px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, var(--crate-color) 0%, color-mix(in srgb, var(--crate-color) 72%, #0f172a) 100%);
+  border-bottom: 1.5px solid rgba(15, 23, 42, 0.45);
+}
+
+/* Miếng băng keo đóng gói đặt giữa nắp hộp */
+.crate-lid::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  background: rgba(254, 243, 199, 0.24);
+  border-left: 1px solid rgba(255, 255, 255, 0.26);
+  border-right: 1px solid rgba(255, 255, 255, 0.26);
+  pointer-events: none;
+}
+
+.crate-id {
+  position: relative;
+  z-index: 2;
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.crate-stamp {
+  position: relative;
+  z-index: 2;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--success);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+}
+
+.crate-body {
+  padding: 9px 9px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.crate-fields {
+  display: flex;
+  gap: 6px;
+}
+
+.mini-field {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(11, 17, 32, 0.72);
+  border: 1px solid rgba(71, 85, 105, 0.7);
+  border-radius: 7px;
+  padding: 5px 8px;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.82rem;
+}
+
+.mini-field span {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.mini-field .tag-w { color: #38bdf8; }
+.mini-field .tag-p { color: #fbbf24; }
+
+.mini-field b {
+  margin-left: auto;
+  color: #f8fafc;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-field input {
+  width: 100%;
+  min-width: 32px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-weight: 800;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  text-align: right;
+  -moz-appearance: textfield;
+}
+
+.mini-field input::-webkit-outer-spin-button,
+.mini-field input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Thanh biểu thị độ nặng tương đối ở đáy hộp */
+.crate-weight-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.7);
+  overflow: hidden;
+}
+
+.crate-weight-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--crate-color);
+  opacity: 0.85;
+}
+
+.mini-del {
+  position: relative;
+  z-index: 2;
+  background: rgba(15, 23, 42, 0.4);
+  border: none;
+  color: #f8fafc;
+  cursor: pointer;
+  font-size: 0.72rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+.mini-del:hover { background: #e11d48; color: #fff; }
+
+/* ==================== XE TẢI CONTAINER TRỰC QUAN ==================== */
+.truck-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.truck-card {
+  background: linear-gradient(180deg, #1d293e 0%, #162033 100%);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.truck-card.status-active {
+  border-color: rgba(52, 211, 153, 0.65);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.12);
+}
+
+.truck-card.status-under {
+  border-color: rgba(251, 191, 36, 0.75);
+}
+
+.truck-card.status-idle {
+  opacity: 0.78;
+}
+
+.truck-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.truck-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+  font-size: 0.98rem;
+}
+
+.truck-status-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.badge-active { background: rgba(16, 185, 129, 0.2); color: var(--success); border: 1px solid rgba(52, 211, 153, 0.4); }
+.badge-under  { background: rgba(251, 191, 36, 0.18); color: var(--warning); border: 1px solid rgba(251, 191, 36, 0.45); }
+.badge-idle   { background: rgba(148, 163, 184, 0.16); color: var(--text-muted); border: 1px solid var(--border); }
+
+.truck-params {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+.truck-params .mini-field { flex: 0 0 auto; width: 88px; }
+
+/* TOÀN CẢNH CHIẾC XE TẢI (THÙNG CONTAINER + KHỚP NỐI + ĐẦU KÉO SVG + BÁNH XE + MẶT ĐƯỜNG) */
+.truck-scene {
+  position: relative;
+  padding: 20px 6px 4px 4px;
+}
+
+.truck-rig {
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+}
+
+.trailer-col {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Biển cờ LQ đỏ phía trên thùng xe */
+.lq-flag {
+  position: absolute;
+  top: -21px;
+  transform: translateX(-50%);
+  background: rgba(225, 29, 72, 0.92);
+  color: #fff;
+  font-size: 0.67rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(225, 29, 72, 0.45);
+  z-index: 6;
+}
+
+.lq-flag::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid rgba(225, 29, 72, 0.92);
+}
+
+/* Thùng container có vân sóng kim loại */
+.truck-container {
+  position: relative;
+  height: 68px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.045) 0px,
+      rgba(148, 163, 184, 0.045) 10px,
+      rgba(15, 23, 42, 0.28) 10px,
+      rgba(15, 23, 42, 0.28) 13px
+    ),
+    linear-gradient(180deg, #132038 0%, #0b1220 100%);
+  border: 2px solid #475569;
+  border-top: 3px solid #64748b;
+  border-radius: 7px 5px 2px 3px;
+  overflow: hidden;
+  display: flex;
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.48);
+}
+
+.truck-card.status-active .truck-container {
+  border-color: rgba(52, 211, 153, 0.8);
+  border-top-color: #6ee7b7;
+}
+.truck-card.status-under .truck-container {
+  border-color: rgba(251, 191, 36, 0.8);
+  border-top-color: #fde68a;
+}
+
+/* Đèn hậu đỏ nhỏ gắn bên đuôi thùng */
+.tail-light {
+  position: absolute;
+  left: -3px;
+  bottom: 22px;
+  width: 5px;
+  height: 11px;
+  border-radius: 2px 0 0 2px;
+  background: #f43f5e;
+  box-shadow: -3px 0 8px rgba(244, 63, 94, 0.75);
+  z-index: 5;
+}
+
+/* Vùng hợp lệ [LQ, UQ] bên trong thùng */
+.valid-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(52, 211, 153, 0.14);
+  border-left: 2.5px dashed #f43f5e;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Lớp chứa các hộp hàng 3D bên trong thùng xe (tỷ lệ % chuẩn xác từng pixel) */
+.cargo-layer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: 4px 0 3px 0;
+  gap: 0;
+}
+
+.cargo-block {
+  height: 100%;
+  flex-shrink: 0;
+  border-radius: 5px 5px 2px 2px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.76rem;
+  line-height: 1.15;
+  overflow: hidden;
+  white-space: nowrap;
+  background: linear-gradient(180deg, var(--blk-color) 0%, color-mix(in srgb, var(--blk-color) 70%, #0f172a) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-top: 3px solid color-mix(in srgb, var(--blk-color) 62%, #ffffff);
+  border-right: 2px solid #0b1220;
+  box-shadow: inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  animation: crateDrop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Đường băng keo mini trên mỗi hộp hàng trong thùng */
+.cargo-block::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 0 0 2px 2px;
+}
+
+.cargo-sub {
+  font-size: 0.65rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+@keyframes crateDrop {
+  from { transform: translateY(-18px) scale(0.92); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.empty-container-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  color: #64748b;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Khung gầm thép dưới thùng xe + bánh xe đôi phía sau */
+.trailer-chassis {
+  height: 7px;
+  background: linear-gradient(180deg, #475569, #334155);
+  border-radius: 0 0 3px 3px;
+  margin-right: -4px;
+  position: relative;
+}
+
+.trailer-undercarriage {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 3% 0 7%;
+  margin-top: -4px;
+}
+
+.side-guard {
+  flex: 1;
+  max-width: 180px;
+  height: 8px;
+  margin: 7px 14px 0;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #334155, #1e293b);
+  border: 1px solid rgba(100, 116, 139, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.axle-pair {
+  display: flex;
+  gap: 5px;
+}
+
+.wheel-svg {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+}
+
+/* Khớp nối giữa thùng hàng và đầu kéo */
+.hitch-connector {
+  width: 10px;
+  height: 12px;
+  background: #334155;
+  border-top: 2px solid #64748b;
+  margin-bottom: 19px;
+  flex-shrink: 0;
+}
+
+/* Đầu kéo xe tải SVG */
+.cab-col {
+  width: 90px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+}
+
+.cab-svg {
+  width: 90px;
+  height: 74px;
+  display: block;
+  overflow: visible;
+}
+
+/* Mặt đường mờ dưới bánh xe */
+.road-line {
+  height: 2px;
+  margin-top: -2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(100, 116, 139, 0.45) 12%, rgba(100, 116, 139, 0.45) 88%, transparent 100%);
+  border-radius: 999px;
+}
+
+.truck-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  padding-top: 2px;
+}
+
+.net-pos  { color: var(--success); font-weight: 800; }
+.net-zero { color: var(--text-muted); font-weight: 600; }
+
+/* ==================== PAGER & MODALS ==================== */
+.pager { display: flex; justify-content: center; align-items: center; gap: 10px; }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.74);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.modal-sm { max-width: 420px; }
+.modal-md { max-width: 580px; }
+.modal-lg { max-width: 680px; }
+.modal-xl { max-width: 960px; }
+
+.modal-header-center { text-align: center; margin-bottom: 18px; }
+.modal-title-success { margin: 0; font-size: 1.4rem; color: var(--success); }
+.modal-title-warn    { margin: 0; font-size: 1.4rem; color: var(--warning); }
+.modal-subtitle      { margin: 5px 0 0; font-size: 0.86rem; color: var(--text-muted); }
+
+.modal-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.modal-header-row h3 { margin: 0; font-size: 1.12rem; }
+
+.icon-close {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.modal-desc { margin: 0 0 12px; font-size: 0.84rem; color: var(--text-muted); }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+.metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+@media (max-width: 640px) { .metrics-grid { grid-template-columns: 1fr; } }
+
+.metric-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.metric-label { font-size: 0.86rem; font-weight: 700; color: #e2e8f0; }
+.metric-value { font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+.metric-sub   { font-size: 0.8rem; color: var(--text-muted); }
+
+.ring-wrap { position: relative; width: 92px; height: 92px; }
+.ring-wrap svg { transform: rotate(-90deg); width: 92px; height: 92px; }
+.ring-text { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: 1.1rem; }
+
+.code-textarea {
+  width: 100%;
+  background: var(--bg);
+  color: #e2e8f0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.error-banner {
+  margin-top: 10px;
+  background: rgba(225, 29, 72, 0.16);
+  border: 1px solid rgba(251, 113, 133, 0.5);
+  color: #fda4af;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.84rem;
+}
+
+.form-grid { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+.form-grid label { display: flex; flex-direction: column; gap: 5px; font-size: 0.88rem; }
+.form-grid input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+.table-wrap { overflow-x: auto; }
+.compare-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.compare-table th, .compare-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+.compare-table th { background: var(--bg); color: var(--text-muted); font-weight: 700; }
+.compare-table tr.winner-row { background: rgba(16, 185, 129, 0.12); }
+
+.hidden { display: none !important; }
